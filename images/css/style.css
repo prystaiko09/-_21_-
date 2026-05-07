@@ -1,0 +1,28 @@
+/* Перетворюємо хедер на гнучкий контейнер (Flexbox) */
+.main-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            /*  по вертикалі */
+    padding: 15px 40px;
+    background-color: #e0e0e0;      
+}
+
+.main-nav ul {
+    list-style: none;               
+    display: flex;                  /* список рядком */
+    gap: 30px;                      /* між пунктами меню */
+    margin: 0;
+    padding: 0;
+}
+
+
+.main-nav a, .header-phone a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.main-nav a:hover {
+    color: #000;
+    text-decoration: underline;
+}

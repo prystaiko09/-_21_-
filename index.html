@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMEXA - Демонтаж та вивіз сміття у Львові</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo" style="display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 24px; font-weight: 700; letter-spacing: 2px;">
+                <img src="images/hammer.svg" alt="Молоток" class="logo-hammer" style="height: 30px; filter: invert(1);">
+                DEMEXA
+            </a>
+            
+    <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#about">Про нас</a></li>
+                    
+                    <li class="nav-item-popup">
+                        <a href="#services" id="mobileServicesBtn">Послуги ▼</a>
+                        
+                        <div class="hover-popup">
+                            <h3>Категорії послуг:</h3>
+                            <ul class="popup-menu-list">
+                                <li><a href="#services">Логістика та сміття</a></li>
+                                <li><a href="#services">Підлога та стеля</a></li>
+                                <li><a href="#services">Сантехніка та отвори</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    
+                    <li><a href="#pricing">Ціни</a></li>
+                    
+                    <li><a href="#works">Роботи</a></li>
+                    
+                    <li><a href="#contactForm">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="header-contact">
+                    <img src="images/phone.svg" alt="Телефон" class="phone-icon">
+                    <span class="header-phone">+380 67 373 29 45</span>
+                </div>
+                
+                <div class="burger-menu" id="burgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video class="hero-video" autoplay loop muted playsinline>
+                <source src="video/depositphotos_735309100-stock-video-demolition-wall-room-removing-tiles.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay"></div>
+            
+            <div class="container hero-content">
+                <h1>DEMEXA</h1>
+                <p>Зносимо зайве. Робимо чисто.</p>
+                <button class="btn btn-hero" id="consultBtn">Безкоштовна консультація</button>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">Про НАШУ компанію</h2>
+                <div class="about-cards">
+                    <div class="card">
+                        <h3>Будь-який об'єм</h3>
+                        <p>Від кількох мішків до масштабних обєктів. Маємо власний автопарк різної місткості, тому підберемо оптимальний транспорт під ваше замовлення.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Найкраща ціна</h3>
+                        <p>Доступна вартість на демонтаж та вивіз сміття у Львові. Працюємо прозоро, без прихованих платежів за будь-який вид відходів чи старі меблі.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Працюємо 24/7</h3>
+                        <p>Виїжджаємо у зручний для вас час без запізнень. Ми цінуємо ваш графік, тому працюємо цілодобово без вихідних для вашої зручності.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('images/block3.png') center/cover no-repeat; padding: 80px 0;">
+            <div class="container">
+                <h2 class="section-title title-white">Послуги</h2>
+                <div class="services-wrapper">
+                    <div class="service-block">
+                        <h3>Логістика та сміття</h3>
+                        <p class="service-desc">Ми беремо на себе весь брудний етап роботи від пакування до вивозу.</p>
+                        <ul>
+                            <li>Упаковка сміття в мішок - 7 грн/шт</li>
+                            <li>Спускання/підняття - 7 грн/поверх/шт</li>
+                            <li>Навантаження авто - 7 грн/шт</li>
+                        </ul>
+                    </div>
+                    <div class="service-block">
+                        <h3>Підлога та стеля</h3>
+                        <ul>
+                            <li>Демонтаж стяжки - 150 грн/м²</li>
+                            <li>Демонтаж стелі (гіпсокартон) - 140 грн/м²</li>
+                            <li>Очищення стелі (шпаклівка) - 140 грн/м²</li>
+                            <li>Демонтаж підлоги (дерево) - 80 грн/м²</li>
+                            <li>Демонтаж плінтусу - 50 грн/м.п.</li>
+                        </ul>
+                    </div>
+                    <div class="service-block">
+                        <h3>Сантехніка та отвори</h3>
+                        <ul>
+                            <li>Демонтаж ванної (з виносом) - 600 грн</li>
+                            <li>Демонтаж унітазу - 400 грн</li>
+                            <li>Демонтаж душової кабіни - від 600 грн</li>
+                            <li>Демонтаж дверей - 170 грн/м²</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="pricing" class="pricing">
+            <div class="container">
+                <h2 class="section-title">Цінові пакети</h2>
+                <div class="pricing-wrapper">
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>БАЗОВИЙ</h3>
+                            <div class="price">від 1 500 <span>грн</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Вивіз до 1.5т сміття</li>
+                            <li>Послуги 2 вантажників</li>
+                            <li>Спуск сміття ліфтом</li>
+                            <li>Навантаження в авто</li>
+                            <li><del>Демонтажні роботи</del></li>
+                        </ul>
+                        <button class="btn btn-pricing">Замовити</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>СТАНДАРТНИЙ</h3>
+                            <div class="price">від 4 500 <span>грн</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Вивіз до 5т сміття</li>
+                            <li>Послуги 4 вантажників</li>
+                            <li>Спуск/підйом без ліфта</li>
+                            <li>Частковий демонтаж</li>
+                            <li>Очищення приміщення</li>
+                        </ul>
+                        <button class="btn btn-pricing">Замовити</button>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h3>ПІД КЛЮЧ</h3>
+                            <div class="price">від 12 000 <span>грн</span></div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li>Вивіз будь-якого об'єму</li>
+                            <li>Бригада від 6 осіб</li>
+                            <li>Повний демонтаж</li>
+                            <li>Підготовка під ремонт</li>
+                            <li>Вивіз спецтехнікою</li>
+                        </ul>
+                        <button class="btn btn-pricing">Замовити</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="works" class="works">
+            <div class="container">
+                <h2 class="section-title">РОБОТИ DEMEXA</h2>
+                <div class="works-container">
+                    <div class="works-row">
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ДО</div>
+                            <img src="images/before1.png" alt="Фото ДО 1" class="work-img">
+                        </div>
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ПІСЛЯ</div>
+                            <img src="images/after1.png" alt="Фото ПІСЛЯ 1" class="work-img">
+                        </div>
+                    </div>
+                    <div class="works-row">
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ДО</div>
+                            <img src="images/before2.png" alt="Фото ДО 2" class="work-img">
+                        </div>
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ПІСЛЯ</div>
+                            <img src="images/after2.png" alt="Фото ПІСЛЯ 2" class="work-img">
+                        </div>
+                    </div>
+                    <div class="works-row">
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ДО</div>
+                            <img src="images/before3.png" alt="Фото ДО 3" class="work-img">
+                        </div>
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ПІСЛЯ</div>
+                            <img src="images/after3.png" alt="Фото ПІСЛЯ 3" class="work-img">
+                        </div>
+                    </div>
+                    <div class="works-row">
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ДО</div>
+                            <img src="images/before4.png" alt="Фото ДО 4" class="work-img">
+                        </div>
+                        <div class="work-item" style="position: relative;">
+                            <div style="position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: 700; font-size: 14px; letter-spacing: 1px;">ПІСЛЯ</div>
+                            <img src="images/after4.png" alt="Фото ПІСЛЯ 4" class="work-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="contacts" class="contact-section">
+    <div class="container">
+        <h2 class="section-title">Замовити розрахунок</h2>
+        
+        <form action="#" method="post" id="contactForm" class="feedback-form">
+            
+            <fieldset class="form-group">
+                <legend>Ваші контакти</legend>
+                <div class="input-grid">
+                    <div class="field">
+                        <label for="userName">Ім'я *</label>
+                        <input type="text" id="userName" name="name" placeholder="Олександр" required>
+                    </div>
+                    <div class="field">
+                        <label for="userPhone">Номер телефону *</label>
+                        <input type="tel" id="userPhone" name="phone" placeholder="+380" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="form-group">
+                <legend>Вибір послуги та дата</legend>
+                <div class="services-radio-group">
+                    <p class="label-emulation">Оберіть послугу *</p>
+                    <div class="radio-options">
+                        <label class="radio-item">
+                            <input type="radio" name="service" value="demolition" checked>
+                            <span>А: Демонтаж</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="service" value="garbage">
+                            <span>B: Вивіз сміття</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="service" value="plumbing">
+                            <span>C: Сантехніка</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="service" value="other">
+                            <span>D: Інше</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="field date-field">
+                    <label for="serviceDate">Бажана дата виконання</label>
+                    <input type="date" id="serviceDate" name="date">
+                </div>
+            </fieldset>
+
+            <div class="field">
+                <label for="userMessage">Додаткова інформація (об'єкт, об'єм робіт)</label>
+                <textarea id="userMessage" name="message" rows="4" placeholder="Опишіть деталі..."></textarea>
+            </div>
+
+            <div class="form-footer">
+                <label class="checkbox-container">
+                    <input type="checkbox" name="privacy" required>
+                    <span class="checkmark"></span>
+                    Даю згоду на обробку персональних даних *
+                </label>
+                
+                <button type="submit" class="btn-submit">Відправити заявку</button>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-info">
+                <a href="#" class="logo logo-footer" style="color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; letter-spacing: 2px;">DEMEXA</a>
+                <p>Професійна команда зі Львова, що спеціалізується на демонтуванні будь-якої складності та оперативному вивозі сміття.</p>
+            </div>
+            
+            <div class="footer-socials">
+                <a href="#"><img src="images/image_2026-03-10_14-22-13.svg" alt="Instagram" class="social-icon"></a>
+                <a href="#"><img src="images/image_2026-03-10_14-22-24.svg" alt="Telegram" class="social-icon"></a>
+                <a href="#"><img src="images/image_2026-03-10_14-22-36.svg" alt="Viber" class="social-icon"></a>
+            </div>
+
+            <div class="footer-contacts">
+                <p class="footer-phone" style="color: #fff; font-weight: 700;">+380 67 373 29 45</p>
+                <p class="footer-email">demexa@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+        <footer class="footer">
+        </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

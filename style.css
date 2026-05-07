@@ -1,0 +1,821 @@
+/* ================= Основні налаштування ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================= Шапка сайту ================= */
+.header {
+    background-color: #1a1a1a;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-list a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-list a:hover {
+    color: #ffcc00;
+}
+
+.header-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.phone-icon {
+    height: 20px;
+    filter: invert(1);
+}
+
+/* ================= Спливаюче меню (Hover Popup) ================= */
+.nav-item-popup {
+    position: relative; 
+    /* Додаємо невидимий простір знизу, щоб при переводі мишки на попап він не зникав */
+    padding-bottom: 20px; 
+    margin-bottom: -20px;
+}
+
+/* Адаптація віконця "Послуги" для телефону */
+    .hover-popup {
+        position: relative; /* Скасовуємо абсолютне позиціонування комп'ютера */
+        left: 0;
+        top: 0;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        display: none; /* Сховане, поки не клікнеш на "Послуги ▼" */
+        background: #2a2a2a;
+        border: none;
+        width: 90vw; /* Ширина - 90% від ширини екрану телефону */
+        max-width: 320px; /* Максимальна ширина, щоб не було занадто розтягнутим */
+        padding: 20px;
+        margin: 10px auto 0 auto; /* Центруємо блок по горизонталі */
+        box-sizing: border-box;
+        border-radius: 10px;
+    }
+
+    /* Ховаємо стрілочку (декоративний трикутник) на телефоні */
+    .hover-popup::before {
+        display: none; 
+    }
+
+    /* Робимо текст у підменю по центру, щоб пасувало до інших пунктів */
+    .hover-popup h3 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .popup-menu-list {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 0;
+    }
+
+    .popup-menu-list li {
+        text-align: center;
+        width: 100%;
+    }
+
+.popup-menu-list {
+    list-style: none;
+    padding: 0;
+}
+
+.popup-menu-list li {
+    margin-bottom: 10px;
+}
+
+.popup-menu-list li:last-child {
+    margin-bottom: 0;
+}
+
+.popup-menu-list a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px;
+    background: #333;
+    border-radius: 5px;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.popup-menu-list a:hover {
+    background: #ffcc00;
+    color: #000;
+    transform: scale(1.02); /* Трохи збільшується кнопка при наведенні */
+}
+
+/* ================= Головний екран (з ВІДЕО) ================= */
+.hero {
+    position: relative;
+    padding: 150px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Робить так, щоб відео заповнювало весь фон */
+    z-index: -2;
+}
+
+.hero-video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Напівпрозоре затемнення */
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1; /* Текст і кнопка поверх відео */
+}
+
+/* ================= Лабораторна 7: Анімації ================= */
+
+/* 1. Ключові кадри для плавної появи тексту знизу */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px); /* Починаємо трохи нижче */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* Повертаємо на початкову позицію */
+    }
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+    /* Застосовуємо анімацію: назва, тривалість, швидкість, збереження фінального стану */
+    animation: fadeInUp 1s ease-out forwards; 
+}
+
+.hero-content p {
+    font-size: 24px;
+    margin-bottom: 30px;
+    opacity: 0; /* Робимо невидимим до початку анімації */
+    /* Та сама анімація, але з затримкою 0.3s (delay) */
+    animation: fadeInUp 1s ease-out 0.3s forwards; 
+}
+
+/* ================= КНОПКИ (Оформлення) ================= */
+.btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.2s, background 0.3s;
+}
+
+/* 2. Ключові кадри для пульсації кнопки */
+@keyframes pulseButton {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7);
+    }
+    50% {
+        transform: scale(1.05); /* Легке збільшення */
+        box-shadow: 0 0 15px 10px rgba(255, 204, 0, 0); /* Прозоре світіння розширюється */
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 204, 0, 0);
+    }
+}
+
+.btn-hero {
+    background-color: #ffcc00;
+    color: #000;
+    font-size: 18px;
+    /* Додаємо безкінечну анімацію тривалістю 2 секунди */
+    animation: pulseButton 2s infinite; 
+}
+
+/* При наведенні пульсація зупиняється і кнопка просто фіксується у збільшеному стані */
+.btn-hero:hover {
+    transform: scale(1.08); 
+    background-color: #e6b800;
+    animation-play-state: paused; /* Зупинка анімації при наведенні */
+}
+
+.btn-hero:hover {
+    transform: scale(1.05); /* Ефект збільшення при наведенні */
+    background-color: #e6b800;
+}
+
+.btn-form {
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 16px;
+}
+
+.btn-form:hover {
+    background: #333;
+}
+
+/* ================= Про компанію ================= */
+.about {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* 3. Ефект наведення (Hover) за допомогою transition та transform */
+.card {
+    padding: 40px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    text-align: center;
+    border-bottom: 4px solid #ffcc00; 
+    /* Додаємо transition для плавної зміни властивостей */
+    transition: transform 0.4s ease, box-shadow 0.4s ease; 
+}
+
+/* При наведенні курсору картка піднімається вгору на 10px і отримує тінь */
+.card:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+/* ================= Послуги ================= */
+.title-white {
+    color: #fff;
+}
+
+.services-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.service-block {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px); /* Ефект розмиття фону */
+    padding: 30px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.service-block h3 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ffcc00;
+    padding-bottom: 10px;
+}
+
+.service-block ul {
+    list-style: none;
+}
+
+.service-block li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* ================= Роботи (До/Після) ================= */
+.works {
+    padding: 80px 0;
+}
+
+.works-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.works-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.work-item {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.work-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ================= Контакти та Карта ================= */
+.contacts {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.contacts-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-section input, 
+.form-section textarea {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.map-img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ================= Підвал ================= */
+.footer {
+    background: #1a1a1a;
+    color: #bbb;
+    padding: 50px 0;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.social-icon {
+    width: 30px;
+    filter: invert(1);
+    transition: transform 0.3s;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px); /* Іконки стрибають вверх при наведенні */
+}
+
+/* ================= БУРГЕР-МЕНЮ ================= */
+.burger-menu {
+    display: none; /* На комп'ютері приховано */
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 2000;
+}
+
+.burger-menu span {
+    width: 30px;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Анімація перетворення бургера на "Хрестик" */
+.burger-menu.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+.burger-menu.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ================= Адаптація для телефонів ================= */
+@media (max-width: 768px) {
+    .header-inner {
+        position: relative;
+    }
+    
+    /* Ховаємо сам текст номера телефону, щоб вліз бургер (іконка лишається) */
+    .header-phone {
+        display: none; 
+    }
+
+    .burger-menu {
+        display: flex; /* Показуємо бургер */
+    }
+
+    /* Мобільне меню, що випадає */
+    .nav {
+        position: absolute;
+        top: 100%; /* Одразу під чорною шапкою */
+        left: 0;
+        width: 100%;
+        background-color: #1a1a1a;
+        padding: 20px 0;
+        display: none; /* Сховано, поки не натиснеш бургер */
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .nav.active {
+        display: block; /* З'являється при кліку */
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        display: flex;
+    }
+
+    /* Адаптація віконця "Послуги" для телефону */
+    .hover-popup {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        display: none; /* Сховане, поки не клікнеш на "Послуги ▼" */
+        background: #2a2a2a;
+        border: none;
+        width: 100%;
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    .hover-popup::before {
+        display: none; /* Ховаємо декоративний трикутник */
+    }
+
+    /* Клас для відкриття "Послуг" (додає JavaScript) */
+    .nav-item-popup.active .hover-popup {
+        display: block; 
+    }
+
+    /* Інші блоки на телефоні (в 1 колонку) */
+    .contacts-wrapper, .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .works-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+
+/* ================= Лабораторна 5: Форма зворотного зв'язку ================= */
+.contact-section {
+    padding: 60px 0;
+    background-color: #f9f9f9;
+}
+
+.feedback-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Стилізація fieldset */
+.form-group {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.form-group legend {
+    padding: 0 10px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+/* Поля вводу */
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.field label, .label-emulation {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.feedback-form input[type="text"],
+.feedback-form input[type="tel"],
+.feedback-form input[type="date"],
+.feedback-form textarea {
+    padding: 12px 15px;
+    border: 2px solid #edf2f7;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.feedback-form input:focus, 
+.feedback-form textarea:focus {
+    outline: none;
+    border-color: #ffcc00;
+    background-color: #fffef0;
+}
+
+/* Новий Flex-box контейнер замість input-grid */
+.input-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Робимо елементи по 50% ширини мінус половина gap */
+.input-flex > .field {
+    flex: 1 1 calc(50% - 10px);
+    margin-bottom: 0; /* Gap замінює margin */
+}
+
+/* Радіо-кнопки (теж переведено на flex для однорідності) */
+.radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.radio-item {
+    flex: 1 1 calc(50% - 5px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.radio-item:hover {
+    background: #fdfdfd;
+}
+
+.radio-item input[type="radio"] {
+    accent-color: #1a1a1a;
+}
+
+/* Чекбокс */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checkbox-container input {
+    width: 18px;
+    height: 18px;
+    accent-color: #1a1a1a;
+}
+
+/* Кнопка */
+.form-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.btn-submit {
+    background-color: #1a1a1a;
+    color: #ffcc00;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+/* Адаптивність */
+@media (max-width: 600px) {
+    .input-flex > .field,
+    .radio-item {
+        flex: 1 1 100%; /* На мобільних — на всю ширину */
+    }
+}
+/* ================= Лабораторна 6: Блок з цінами ================= */
+.pricing {
+    padding: 80px 0;
+    background-color: #f4f4f4;
+}
+
+.pricing-wrapper {
+    display: flex;            
+    flex-wrap: wrap;          /* Дозволяємо перенесення карток на новий рядок на малих екранах */
+    justify-content: center;  /* Вирівнюємо картки по центру */
+    gap: 30px;
+    align-items: stretch;     /* Щоб всі картки були однакової висоти */
+}
+
+/* Основний стиль картки */
+.pricing-card {
+    flex: 1 1 300px; /* Задаємо базову ширину 300px і дозволяємо розтягуватись/звужуватись */
+    max-width: 380px; /* Обмежуємо ширину, щоб картка не ставала величезною на широких екранах */
+    
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    /* Плавна зміна кольору фону для виконання вимоги */
+    transition: background-color 0.4s ease, transform 0.3s ease, color 0.4s ease;
+}
+
+/* ВИМОГА: Зміна кольору фону блоку при наведенні */
+.pricing-card:hover {
+    background-color: #1a1a1a; /* Змінюємо на темний фон */
+    color: #fff; /* Робимо текст білим */
+    transform: translateY(-10px); /* Легке підняття картки */
+}
+
+/* Шапка картки (Назва та Ціна) */
+.pricing-header {
+    background-color: #ffcc00; /* Бренд-колір DEMEXA */
+    color: #1a1a1a;
+    padding: 30px 20px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Щоб шапка теж трохи мінялась при наведенні на картку */
+.pricing-card:hover .pricing-header {
+    background-color: #333; 
+    color: #ffcc00;
+}
+
+.pricing-header h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price {
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.price span {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+/* Перелік опцій */
+.pricing-features {
+    list-style: none;
+    padding: 30px 20px;
+    margin: 0;
+    flex-grow: 1; /* Щоб кнопка завжди була знизу */
+}
+
+.pricing-features li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eaeaea;
+    font-size: 15px;
+    transition: border-color 0.4s ease;
+}
+
+.pricing-features li:last-child {
+    border-bottom: none;
+}
+
+/* Зміна кольору лінійок списку при наведенні */
+.pricing-card:hover .pricing-features li {
+    border-bottom-color: #444;
+}
+
+/* Перекреслений текст для недоступних опцій */
+.pricing-features del {
+    color: #aaa;
+}
+
+/* Кнопка "Замовити" */
+.pricing-card .btn-pricing {
+    margin: 0 20px 30px 20px;
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 15px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Кнопка стає жовтою при наведенні на картку (інверсія кольорів) */
+.pricing-card:hover .btn-pricing {
+    background-color: #ffcc00;
+    color: #1a1a1a;
+}
+
+/* Щоб кнопка реагувала на наведення саме на неї */
+.pricing-card .btn-pricing:hover {
+    transform: scale(1.05);
+}
